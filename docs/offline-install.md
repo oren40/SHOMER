@@ -31,10 +31,10 @@ No registry access is needed at runtime.
 Build requires network access once (base image + npm packages); the running container reaches only configured destinations.
 
 ```bash
-docker build -t shomer:0.2.2 .
-docker save shomer:0.2.2 | gzip > shomer-0.2.2.tar.gz   # transfer to the host
-gunzip -c shomer-0.2.2.tar.gz | docker load
-docker run -p 8787:8787 -v shomer_data:/app/data shomer:0.2.2
+docker build -t shomer:0.1.0 .
+docker save shomer:0.1.0 | gzip > shomer-0.1.0.tar.gz   # transfer to the host
+gunzip -c shomer-0.1.0.tar.gz | docker load
+docker run -p 8787:8787 -v shomer_data:/app/data shomer:0.1.0
 ```
 
 ## Environment

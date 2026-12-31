@@ -42,7 +42,7 @@ function main() {
     specVersion: "1.5",
     version: 1,
     metadata: {
-      component: { type: "application", name: "shomer", version: "0.2.2" },
+      component: { type: "application", name: "shomer", version: pkg.version },
       timestamp: new Date().toISOString(),
       tools: [{ vendor: "shomer", name: "sbom.mjs" }],
     },

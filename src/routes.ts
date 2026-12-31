@@ -121,7 +121,7 @@ router.post("/mcp", async (req, res) => {
     return mcpResult2({
       protocolVersion: "2025-06-18",
       capabilities: { tools: { listChanged: false } },
-      serverInfo: { name: "shomer", version: "0.2.1" },
+      serverInfo: { name: "shomer", version: "0.1.0" },
       instructions: "Send Authorization: Bearer <agent-scoped key>. Include params._agent_id in tools/call.",
     });
   if (method === "notifications/initialized" || method === "initialized") return res.status(202).json({});

@@ -6,9 +6,9 @@
     "component": {
       "type": "application",
       "name": "shomer",
-      "version": "0.2.2"
+      "version": "0.1.0"
     },
-    "timestamp": "2026-11-21T16:11:17.059Z",
+    "timestamp": "2026-12-31T12:18:19.206Z",
     "tools": [
       {
         "vendor": "shomer",

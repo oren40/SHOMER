@@ -2,6 +2,7 @@
   "name": "shomer",
   "version": "0.1.0",
   "description": "Shomer - the runtime control plane for enterprise AI agents",
+  "license": "AGPL-3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -17,6 +18,8 @@
     "test:approval": "node scripts/approval_identity_test.mjs",
     "test:ssrf": "node scripts/ssrf_rebind_test.mjs",
     "pilot": "node scripts/pilot_report.mjs",
+    "seed:demo": "node scripts/seed_timeseries.mjs",
+    "sink": "node scripts/sink_mock.mjs",
     "sbom": "node scripts/sbom.mjs",
     "test:failclosed": "node scripts/ledger_failure_test.mjs",
     "test:all": "npm run typecheck && npm run test && npm run test:tamper && npm run test:mcp && npm run test:bypass && npm run test:concurrency && npm run test:truncation && npm run test:approval && npm run test:ssrf && npm run test:failclosed"
