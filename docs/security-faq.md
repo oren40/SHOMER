@@ -8,7 +8,7 @@ Shomer is a self-hosted runtime control plane for AI agents. Every sensitive age
 
 ## Deployment and network exposure
 
-- **Single Node.js process** (Express + `tsx`, no native dependencies) serving HTTP on `PORT` (default `8787`). Deploy the folder copy or the Docker image - see `docs/offline-install.md`.
+- **Single Node.js process** (Node.js built-ins only - zero npm runtime dependencies; TypeScript executed natively with `--experimental-strip-types`, Node.js 22.6+ required) serving HTTP on `PORT` (default `8787`). Deploy the folder copy or the Docker image - see `docs/offline-install.md`.
 - **Self-hosted on your infrastructure.** State is plain JSON and JSONL files under `SHOMER_DATA_DIR` (default `./data`). The Ed25519 checkpoint signing key defaults to `../shomer-keys/checkpoint_ed25519.pem` and checkpoints to `../shomer-checkpoints/` - outside the data directory by design.
 - **No telemetry, no phone-home, no license check.** The only outbound connections are broker tool destinations you register and an optional checkpoint sink you configure (`SHOMER_CHECKPOINT_SINK_URL`).
 - **No TLS termination built in.** Run it behind your TLS reverse proxy / ingress, and do not expose it directly to the internet.
@@ -55,7 +55,7 @@ The broker lets agents call tools without holding tool credentials:
 - Tools are registered with `auth_env` (the name of an environment variable on the control plane) and `auth_header`; literal secret values and credentials embedded in URLs are rejected at registration.
 - The control plane resolves the destination, validates the IP against the tool's `allowed_hosts` / `allowed_cidrs` and pins the connection to that validated IP (DNS-rebinding protection). With no `allowed_cidrs` configured, the default is public addresses only - private, loopback, link-local, CGNAT, benchmark, multicast and reserved ranges are refused; IPv4-mapped IPv6 and numeric IP encodings are normalized and blocked.
 - No redirects are followed; responses are capped at `SHOMER_BROKER_MAX_RESPONSE_BYTES` (default 1 MB) and calls time out (default 15 s, `timeout_ms` per tool).
-- Shell tools (`kind: "shell"`) run `cmd` with the call arguments appended as argv (no shell interpolation of arguments). A shell tool executes arbitrary commands under the control plane's OS user - only register commands you would run yourself, run the service as an unprivileged user, and prefer HTTP tools.
+- Shell tools (`kind: "shell"`) run `cmd` through the OS shell (`shell: true`) under the control plane's OS user, with the call arguments passed as JSON in the `SHOMER_TOOL_ARGS` environment variable. A shell tool executes arbitrary commands - only register commands you would run yourself, run the service as an unprivileged user, and prefer HTTP tools.
 - **During observe mode the broker still executes calls that would have been blocked** (nothing is enforced). Only register tools you are willing to see called during a pilot.
 
 ## Evidence ledger and tamper evidence

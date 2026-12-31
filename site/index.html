@@ -245,7 +245,7 @@
         <span class="eyebrow">Runtime control plane for AI agents</span>
         <h1>Every agent action goes through one decision point.</h1>
         <p class="lead">
-          Shomer enforces per-agent dollar budgets, tool allowlists, human approvals and PII redaction &mdash;
+          Shomer enforces per-agent dollar budgets, tool allowlists, human approvals and PII redaction -
           and records every decision in a tamper-evident ledger your own audit team can verify.
           Self-hosted. No telemetry. Observe first, enforce when you are ready.
         </p>
@@ -257,13 +257,13 @@
           <li><b>Pre-1.0</b> &middot; working product</li>
           <li><b>AGPL-3.0</b> &middot; commercial license available</li>
           <li><b>Self-hosted</b> &middot; no telemetry</li>
-          <li><b>Node 18+</b> &middot; Python SDK</li>
+          <li><b>Node 22.6+</b> &middot; Python SDK &middot; zero runtime deps</li>
         </ul>
       </div>
 
       <div class="term" role="img" aria-label="Example Shomer terminal session: allow, require human, deny hard cap, and a valid evidence chain">
         <div class="term-bar"><i></i><i></i><i></i><span>shomer / quickstart</span></div>
-<pre><span class="c-cmd">$</span> npm install &amp;&amp; npm run start
+<pre><span class="c-cmd">$</span> npm run start
 <span class="c-dim">Shomer control plane -&gt; http://localhost:8787</span>
 
 <span class="c-dim"># every sensitive action asks Shomer first</span>
@@ -293,9 +293,9 @@
       <p class="kicker">Why now</p>
       <h2>Agents are getting production access faster than anyone can govern them.</h2>
       <div class="stats" style="margin-top:26px">
-        <div class="stat"><b>40<span>%+</span></b><p>of agentic AI projects are expected to be cancelled by the end of 2027 &mdash; mostly on cost and inadequate risk controls.</p></div>
+        <div class="stat"><b>40<span>%+</span></b><p>of agentic AI projects are expected to be cancelled by the end of 2027 - mostly on cost and inadequate risk controls.</p></div>
         <div class="stat"><b>~80<span>%</span></b><p>of enterprises lack a mature mechanism to govern AI agents: who approved this action, what it cost, and how to prove it later.</p></div>
-        <div class="stat"><b>5<span>&times;</span></b><p>expected rise in inference cost per agent workflow by 2028 &mdash; without per-agent budgets, nobody owns the bill.</p></div>
+        <div class="stat"><b>5<span>&times;</span></b><p>expected rise in inference cost per agent workflow by 2028 - without per-agent budgets, nobody owns the bill.</p></div>
       </div>
       <p class="footnote">Figures as cited in our design-partner brief: Gartner and Deloitte, 2026. Observability tells you what happened; it does not stop it.</p>
     </div>
@@ -308,7 +308,7 @@
       <h2>Allow. Deny. Require a human. Sanitize. Observe.</h2>
       <p class="section-lead">
         Shomer is not an agent framework, not a model, not a wrapper. Your agents, your models, your infrastructure.
-        It is an HTTP call before the action &mdash; with a Python SDK and an MCP endpoint when you want them.
+        It is an HTTP call before the action - with a Python SDK and an MCP endpoint when you want them.
       </p>
 
       <div class="decisions">
@@ -316,7 +316,7 @@
         <div class="decision"><code class="c-deny">deny</code><p>Blocked: above a cap, tool not allowed, budget exhausted, runaway loop.</p></div>
         <div class="decision"><code class="c-human">require_human</code><p>Human approval, cryptographically bound to the exact args hash.</p></div>
         <div class="decision"><code class="c-violet">sanitize</code><p>PII redacted from the arguments before the tool runs.</p></div>
-        <div class="decision"><code class="c-blue">observe</code><p>Records the would-be decision without enforcing &mdash; pilot and rollout mode.</p></div>
+        <div class="decision"><code class="c-blue">observe</code><p>Records the would-be decision without enforcing - pilot and rollout mode.</p></div>
       </div>
 
       <div class="grid-3" style="margin-top:34px">
@@ -345,7 +345,7 @@
         <div class="card">
           <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg></div>
           <h3>Tamper-evident evidence ledger</h3>
-          <p>A system of record for what agents did &mdash; verifiable without trusting the operator.</p>
+          <p>A system of record for what agents did - verifiable without trusting the operator.</p>
           <ul>
             <li>Append-only hash chain; every decision logged before it executes</li>
             <li>Ed25519-signed checkpoints, written outside the data dir</li>
@@ -392,14 +392,14 @@
       <h2>See what Shomer would have blocked before you enforce anything.</h2>
       <p class="section-lead">
         One agent, one code path, zero changes to how it runs. For 14 days Shomer records what it would have allowed,
-        blocked or escalated &mdash; then you get a cost report and an evidence pack. You decide what happens next.
+        blocked or escalated - then you get a cost report and an evidence pack. You decide what happens next.
       </p>
 
       <div class="steps">
         <div class="step"><div class="num">1</div><h3>Connect one agent</h3><p>About 30 minutes of an engineer's time: wrap one code path with the SDK, or route tool calls through the broker.</p></div>
         <div class="step"><div class="num">2</div><h3>Observe, don't block</h3><p>14 days in observe mode. Every would-be block is logged as <code class="mono">observe_blocked</code> with its reason.</p></div>
         <div class="step"><div class="num">3</div><h3>Report + evidence pack</h3><p>Day 7 check-in, Day 14 close: cost report, spend per tool, and a JSON + PDF evidence pack your audit team can verify.</p></div>
-        <div class="step"><div class="num">4</div><h3>You decide</h3><p>Flip the agent to enforce when you are ready &mdash; budgets, approvals and kill switches active. No platform commitment.</p></div>
+        <div class="step"><div class="num">4</div><h3>You decide</h3><p>Flip the agent to enforce when you are ready - budgets, approvals and kill switches active. No platform commitment.</p></div>
       </div>
 
       <div class="criteria">
@@ -424,7 +424,7 @@
       <div>
         <p class="kicker">Evidence, not promises</p>
         <h2>An audit trail your reviewer verifies without trusting you.</h2>
-        <p class="muted">Every decision &mdash; including denials &mdash; is in an append-only hash chain. Periodic Ed25519 checkpoints are signed and written outside the data directory, and can be exported to an external sink (SIEM or WORM) that you control.</p>
+        <p class="muted">Every decision - including denials - is in an append-only hash chain. Periodic Ed25519 checkpoints are signed and written outside the data directory, and can be exported to an external sink (SIEM or WORM) that you control.</p>
         <ul class="checklist">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tampering with a ledger line breaks the chain and fails verification.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Deleting records from the tail is detected against the latest checkpoint.</span></li>
@@ -459,10 +459,10 @@
       <div class="honest">
         <p class="kicker" style="color:var(--amber)">The honest part</p>
         <h2>Pre-1.0. No customers yet. Here is what that means.</h2>
-        <p>Shomer is a working product with nine integration test suites (plus typecheck), used in our own demos and pilots &mdash; not a finished enterprise platform. We would rather tell you now:</p>
+        <p>Shomer is a working product with nine integration test suites (plus typecheck), used in our own demos and pilots - not a finished enterprise platform. We would rather tell you now:</p>
         <ul>
           <li><b>Storage is JSON/JSONL</b> under the data directory (Postgres when a design partner needs it). No multi-node / HA yet.</li>
-          <li><b>No mTLS, no SSO/RBAC, no rate limit on the API itself.</b> The bootstrap dev key is admin-scoped &mdash; scope per-agent and per-human keys for production.</li>
+          <li><b>No mTLS, no SSO/RBAC, no rate limit on the API itself.</b> The bootstrap dev key is admin-scoped - scope per-agent and per-human keys for production.</li>
           <li><b>The dashboard is a single static file.</b> There are no SOC 2 / ISO certifications; the evidence pack supports your internal controls, it does not assert regulatory conformity.</li>
           <li><b>"Un-bypassable" holds</b> when agents hold no credentials of their own and outbound network access is restricted to the control plane.</li>
           <li><b>License: AGPL-3.0.</b> Self-hosting and internal use are fine; commercial licensing is available if AGPL does not fit your legal team.</li>
@@ -529,11 +529,11 @@
       </details>
       <details>
         <summary>Does it work with Claude Code, Codex, Cursor, or my own agent?</summary>
-        <div class="a">Yes &mdash; anything that can make an HTTP call can be governed: use the zero-dependency Python SDK, raw <code>POST /v1/evaluate</code> calls, or the MCP endpoint (<code>tools/call</code>) for the credential broker. It is model- and framework-agnostic; there is no Claude/OpenAI-specific dependency.</div>
+        <div class="a">Yes - anything that can make an HTTP call can be governed: use the zero-dependency Python SDK, raw <code>POST /v1/evaluate</code> calls, or the MCP endpoint (<code>tools/call</code>) for the credential broker. It is model- and framework-agnostic; there is no Claude/OpenAI-specific dependency.</div>
       </details>
       <details>
         <summary>What happens during the 14-day pilot? Do you block my agent?</summary>
-        <div class="a">No. The pilot is observe-only: one agent, one code path, nothing is blocked and nothing in your runtime changes. Shomer records the decision it would have made for every action, including <code>observe_blocked</code> would-be blocks with reasons. On Day 14 you get a cost report and an evidence pack; flipping to enforce is your decision afterwards. One caveat: a brokered tool call that would be blocked still executes while observing &mdash; only register tools you are willing to see called during the pilot.</div>
+        <div class="a">No. The pilot is observe-only: one agent, one code path, nothing is blocked and nothing in your runtime changes. Shomer records the decision it would have made for every action, including <code>observe_blocked</code> would-be blocks with reasons. On Day 14 you get a cost report and an evidence pack; flipping to enforce is your decision afterwards. One caveat: a brokered tool call that would be blocked still executes while observing - only register tools you are willing to see called during the pilot.</div>
       </details>
       <details>
         <summary>Where does my data live? Do you see it?</summary>
@@ -545,7 +545,7 @@
       </details>
       <details>
         <summary>What does a human approval actually bind to?</summary>
-        <div class="a">The exact arguments of the request (via their hash). The approver must authenticate with a per-human dashboard key &mdash; a typed name is only a note. The ledger records the authenticated principal, the key id, and whether the approval matched the decision's args hash.</div>
+        <div class="a">The exact arguments of the request (via their hash). The approver must authenticate with a per-human dashboard key - a typed name is only a note. The ledger records the authenticated principal, the key id, and whether the approval matched the decision's args hash.</div>
       </details>
       <details>
         <summary>What does AGPL-3.0 mean for my company?</summary>
@@ -570,7 +570,7 @@
         <a href="assets/shomer-design-partner-onepager.pdf" class="btn btn-ghost">One-pager (PDF)</a>
         <a href="https://github.com/oren40/SHOMER" class="btn btn-ghost" data-github>Explore the repo</a>
       </div>
-      <p class="contact-note" id="contact-note">Direct booking is not set up yet &mdash; open an issue on GitHub or reach the maintainer there and we will schedule the call.</p>
+      <p class="contact-note" id="contact-note">Direct booking is not set up yet - open an issue on GitHub or reach the maintainer there and we will schedule the call.</p>
     </div>
   </section>
 
@@ -578,7 +578,7 @@
 
 <footer>
   <div class="wrap footer-inner">
-    <div>Shomer &mdash; runtime control plane for AI agents. AGPL-3.0. Pre-1.0, built in the open.</div>
+    <div>Shomer - runtime control plane for AI agents. AGPL-3.0. Pre-1.0, built in the open.</div>
     <div class="footer-links">
       <a href="https://github.com/oren40/SHOMER" data-github>GitHub</a>
       <a href="assets/shomer-design-partner-onepager.pdf">One-pager (PDF)</a>

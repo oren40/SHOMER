@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { db, DATA_DIR, saveAgents, savePolicies, saveSettings, saveApiKeys } from "./store";
-import { createKey, hashKey } from "./auth";
+import { db, DATA_DIR, saveAgents, savePolicies, saveSettings, saveApiKeys } from "./store.ts";
+import { createKey, hashKey } from "./auth.ts";
 
 /**
  * Seeds two demo agents + policies so the dashboard is alive on first boot,

@@ -12,7 +12,7 @@ Thanks for looking at Shomer - especially if you run agents in production and ha
 ## Dev loop
 
 ```bash
-npm install
+npm ci                 # dev-only: installs the TypeScript compiler for typecheck; runtime has zero dependencies
 npm run dev            # control plane with auto-restart
 npm run test:all       # typecheck + 9 suites (each spawns its own server on a temp data dir)
 python demo/refunds_agent.py
@@ -21,7 +21,7 @@ python demo/refunds_agent.py
 ## Repo map
 
 ```
-src/            control plane (TypeScript, tsx, no native deps)
+src/            control plane (TypeScript run natively by Node - zero runtime dependencies)
   policy.ts     the policy engine (proposals, enforce/observe, log-before-act)
   broker.ts     credential broker + metering + destination policy (SSRF-hardened)
   ledger.ts     hash chain + Ed25519 checkpoints + sink export

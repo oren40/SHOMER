@@ -88,12 +88,7 @@ dnsServer.on("message", (msg, rinfo) => {
   dnsServer.send(Buffer.concat([header, question, answer]), rinfo.port, rinfo.address);
 });
 
-const tsx = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
-if (!fs.existsSync(tsx)) {
-  console.error("FAIL: tsx not found - run npm install first");
-  process.exit(1);
-}
-const child = spawn(process.execPath, [tsx, "src/index.ts"], {
+const child = spawn(process.execPath, ["--experimental-strip-types", "src/index.ts"], {
   cwd: ROOT,
   env: {
     ...process.env,

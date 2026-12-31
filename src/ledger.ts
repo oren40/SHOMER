@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import path from "node:path";
 import fs from "node:fs";
-import { appendJSONL, readJSONL, LEDGER_FILE, DATA_DIR } from "./store";
+import { appendJSONL, readJSONL, LEDGER_FILE, DATA_DIR } from "./store.ts";
 
 /** Deterministic JSON: sorted keys, no whitespace. The backbone of the evidence chain. */
 export function canonical(value: any): string {

@@ -12,7 +12,6 @@ Not an agent framework. Not a model. Not a wrapper. Your agents, your models, yo
 
 ```bash
 cd shomer
-npm install
 npm run start          # http://localhost:8787 - the API key is printed once and saved to data/DEV_KEY.txt
 ```
 
@@ -22,7 +21,7 @@ Second terminal:
 python demo/refunds_agent.py   # a refunds agent that hits every decision type
 ```
 
-Requirements: Node 18+, Python 3.9+ (the SDK has no third-party dependencies).
+Requirements: Node.js 22.6+ (24 LTS recommended), Python 3.9+ (the SDK has no third-party dependencies). The control plane has **zero npm runtime dependencies**, so no `npm install` is needed to run it; `npm install` only fetches the optional TypeScript compiler used by `npm run typecheck`.
 
 ## What it does
 

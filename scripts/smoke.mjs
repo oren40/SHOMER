@@ -14,12 +14,7 @@ const PORT = 8790;
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), "shomer-smoke-"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const tsx = path.join(ROOT, "node_modules", "tsx", "dist", "cli.mjs");
-if (!fs.existsSync(tsx)) {
-  console.error("FAIL: tsx not found - run npm install first");
-  process.exit(1);
-}
-const child = spawn(process.execPath, [tsx, "src/index.ts"], {
+const child = spawn(process.execPath, ["--experimental-strip-types", "src/index.ts"], {
   cwd: ROOT,
   env: { ...process.env, PORT: String(PORT), SHOMER_DATA_DIR: TMP },
   stdio: ["ignore", "ignore", "pipe"],

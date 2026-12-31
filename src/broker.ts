@@ -24,9 +24,9 @@ import { setServers } from "node:dns";
 import net from "node:net";
 import http from "node:http";
 import https from "node:https";
-import { db } from "./store";
-import { evaluate } from "./policy";
-import { spentToday } from "./ledger";
+import { db } from "./store.ts";
+import { evaluate } from "./policy.ts";
+import { spentToday } from "./ledger.ts";
 
 export interface BrokerResult {
   ok: boolean;
@@ -371,7 +371,7 @@ export async function brokerCall(tool_name: string, agent_id: string, args: any)
 
 async function recordExecFailure(decision_id: string | undefined, detail: string, status: "executor_failed" | "destination_blocked" | "missing_credential" = "executor_failed") {
   if (!decision_id) return;
-  const { recordOutcome } = await import("./policy");
+  const { recordOutcome } = await import("./policy.ts");
   await recordOutcome({
     decision_id,
     cost_usd: 0,
@@ -384,7 +384,7 @@ async function recordExecFailure(decision_id: string | undefined, detail: string
 async function recordMetered(decision_id: string | undefined, agent_id: string, body: any) {
   const metered = meterCost(body?.usage, body?.cost_usd);
   if (decision_id) {
-    const { recordOutcome } = await import("./policy");
+    const { recordOutcome } = await import("./policy.ts");
     await recordOutcome({
       decision_id,
       cost_usd: metered.cost_usd,

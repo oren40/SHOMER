@@ -1,8 +1,8 @@
 # Shomer - runtime control plane for enterprise AI agents
-# Build-time deps come from the npm registry; RUNTIME has no telemetry. The only
+# Zero runtime dependencies: no npm install at build or run time. The only
 # egress is what YOU configure (broker tool destinations, optional checkpoint sink).
 
-FROM node:20-alpine
+FROM node:24-alpine
 
 WORKDIR /app
 
@@ -15,11 +15,7 @@ ENV NODE_ENV=production \
     PORT=8787 \
     SHOMER_DATA_DIR=/app/data
 
-# tsx is a devDependency but is the runtime loader, so install with dev deps.
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-
-COPY tsconfig.json ./
+COPY package.json ./
 COPY src ./src
 COPY dashboard ./dashboard
 
@@ -32,4 +28,4 @@ EXPOSE 8787
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
   CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||8787)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["npm", "run", "start"]
+CMD ["node", "--experimental-strip-types", "src/index.ts"]

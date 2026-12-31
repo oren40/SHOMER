@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { db, saveApiKeys } from "./store";
+import { db, saveApiKeys } from "./store.ts";
 
 /**
  * v0.2 auth model:

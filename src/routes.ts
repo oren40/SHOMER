@@ -1,4 +1,4 @@
-import { Router } from "express";
+import { Router } from "./http.ts";
 import crypto from "node:crypto";
 import {
   db,
@@ -10,8 +10,8 @@ import {
   savePricing,
   type Agent,
   type Policy,
-} from "./store";
-import { evaluate, recordOutcome, type EvalInput } from "./policy";
+} from "./store.ts";
+import { evaluate, recordOutcome, type EvalInput } from "./policy.ts";
 import {
   verifyLedger,
   ledgerEvents,
@@ -21,7 +21,7 @@ import {
   publicKeyPem,
   publicKeyFingerprint,
   lastExportStatus,
-} from "./ledger";
+} from "./ledger.ts";
 import {
   keyFromRequest,
   scopesFor,
@@ -31,14 +31,14 @@ import {
   findKeyByPlaintext,
   agentIdFromScopes,
   revokeKey,
-} from "./auth";
-import { brokerCall, validateToolConfig, validateAndCheckTool } from "./broker";
+} from "./auth.ts";
+import { brokerCall, validateToolConfig, validateAndCheckTool } from "./broker.ts";
 import {
   buildEvidence,
   simplePDF,
   evidenceToText,
   type EvidenceQuery,
-} from "./evidence";
+} from "./evidence.ts";
 
 export const router = Router();
 

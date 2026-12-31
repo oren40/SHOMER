@@ -2,11 +2,9 @@
 
 Backfills a realistic history so the pilot report shows a full 14-day window, with a real signed checkpoint and a real external sink delivery.
 
-## One-time setup
+## Requirements
 
-```bash
-npm install
-```
+Node.js 22.6+ (24 LTS recommended). No `npm install` is needed - the runtime has zero dependencies.
 
 ## The flow
 
@@ -57,7 +55,7 @@ npm run pilot -- --agent refunds-prod --days 14
 - **Dashboard** (`http://localhost:8787`, key in `data/DEV_KEY.txt`): live decisions, agents, kill switch, approvals.
 - **Evidence chain**: `GET /v1/ledger/verify` -> valid, checkpoint seq, open window.
 - **External trust**: `GET http://localhost:8788` -> checkpoints received at the sink; `GET /api/checkpoints` -> public key + export status (`ok:true`).
-- **Pilot report**: 447 actions, $23 metered spend, 99 human reviews, block reasons (runaway 42 / budget 20 / hard cap 1).
+- **Pilot report**: ~425 actions, ~$19.8 metered spend, ~75 human reviews, 50 blocked (runaway loop, hard cap, daily budget).
 
 ## Reset between demos
 

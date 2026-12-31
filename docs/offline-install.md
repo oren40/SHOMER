@@ -7,28 +7,25 @@ Shomer has **no telemetry**: the only outbound connections are to destinations y
 
 There is no license check, no phone-home, no analytics.
 
-## Option A - copy the folder with `node_modules`
+## Option A - copy the folder (no dependencies)
 
-On a machine with internet access:
+On the source machine (optional, for procurement):
 
 ```bash
 cd shomer
-npm install
-npm run sbom          # produce shomer-sbom.json for procurement
+npm run sbom          # produce shomer-sbom.json; needs only Node.js
 ```
 
-Copy the entire folder **including `node_modules`** (no native modules; the only platform binary is esbuild's, already installed) plus `package-lock.json` to the air-gapped host. Then:
+Copy the folder to the air-gapped host - there is **no `node_modules` to copy** and no registry access is needed at any point. The runtime uses Node.js built-ins only (single Node.js process, zero npm dependencies). Then:
 
 ```bash
-node --version        # >= 18 required
+node --version        # >= 22.6 required (Node 24 LTS recommended)
 npm run start         # http://localhost:8787
 ```
 
-No registry access is needed at runtime.
-
 ## Option B - build the Docker image once
 
-Build requires network access once (base image + npm packages); the running container reaches only configured destinations.
+Build requires network access once for the base image only (no npm packages are installed); the running container reaches only configured destinations.
 
 ```bash
 docker build -t shomer:0.1.0 .

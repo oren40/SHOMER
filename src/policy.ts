@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { db, saveApprovals, type Agent, type Policy } from "./store";
+import { db, saveApprovals, type Agent, type Policy } from "./store.ts";
 import {
   canonical,
   sha256,
@@ -8,7 +8,7 @@ import {
   countDecisions,
   countLoops,
   ledgerEvents,
-} from "./ledger";
+} from "./ledger.ts";
 
 export interface EvalInput {
   agent_id: string;

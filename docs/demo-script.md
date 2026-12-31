@@ -7,7 +7,6 @@ Goal: a 2:00 screen-recording that shows the whole loop in one take - a refunds 
 1. Use a clean working copy and clean runtime dirs so the numbers are predictable:
 
    ```bash
-   npm install
    rm -rf data shomer-checkpoints shomer-keys sink pilot-out
    npm run start          # wait for "Shomer control plane -> ...", then Ctrl+C
    npm run seed:demo -- --agent refunds-prod --days 14

@@ -6,8 +6,8 @@
  * enforcement, approvals and cost attribution so internal audit / risk teams
  * can review agent deployments. It does not assert regulatory conformity.
  */
-import { db } from "./store";
-import { ledgerEvents, verifyLedger, latestCheckpointInfo, spentToday } from "./ledger";
+import { db } from "./store.ts";
+import { ledgerEvents, verifyLedger, latestCheckpointInfo, spentToday } from "./ledger.ts";
 
 export interface EvidenceQuery {
   agent_id?: string;
