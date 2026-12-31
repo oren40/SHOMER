@@ -55,13 +55,19 @@ if (agent.enforcement !== "observe") {
 const s = evidence.summary || {};
 const byTool = {};
 const byReason = {};
+const byWouldReason = {};
 for (const d of evidence.decisions || []) {
-  byTool[d.tool] = byTool[d.tool] || { total: 0, blocked: 0 };
+  byTool[d.tool] = byTool[d.tool] || { total: 0, blocked: 0, wouldBlocked: 0 };
   byTool[d.tool].total++;
-  if (d.decision === "deny") byTool[d.tool].blocked++;
   if (d.decision === "deny") {
+    byTool[d.tool].blocked++;
     const r = d.reason || "unknown";
     byReason[r] = (byReason[r] || 0) + 1;
+  }
+  if (d.decision === "observe_blocked") {
+    byTool[d.tool].wouldBlocked++;
+    const r = d.would_deny_reason || "unknown";
+    byWouldReason[r] = (byWouldReason[r] || 0) + 1;
   }
 }
 
@@ -83,10 +89,16 @@ row(`- observe-only would-be blocks: ${s.observe_only}`);
 row(`- metered spend (USD): ${s.metered_spend_usd}`);
 row(``);
 row(`## Per tool`);
-for (const [tool, v] of Object.entries(byTool)) row(`- ${tool}: ${v.total} actions, ${v.blocked} blocked`);
+for (const [tool, v] of Object.entries(byTool))
+  row(`- ${tool}: ${v.total} actions, ${v.blocked} blocked${v.wouldBlocked ? `, ${v.wouldBlocked} would-blocked (observe)` : ""}`);
 row(``);
 row(`## Block reasons`);
+if (Object.keys(byReason).length === 0) row(`- none`);
 for (const [reason, n] of Object.entries(byReason)) row(`- ${reason}: ${n}`);
+row(``);
+row(`## Would-be block reasons (observe-only)`);
+if (Object.keys(byWouldReason).length === 0) row(`- none`);
+for (const [reason, n] of Object.entries(byWouldReason)) row(`- ${reason}: ${n}`);
 
 const outDir = path.join(ROOT, "pilot-out");
 fs.mkdirSync(outDir, { recursive: true });
