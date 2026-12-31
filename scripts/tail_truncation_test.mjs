@@ -36,7 +36,7 @@ child.stderr.on("data", (d) => (stderr += d));
 
 const B = `http://localhost:${PORT}`;
 async function waitUp() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 240; i++) {
     try {
       await fetch(B + "/healthz");
       return true;

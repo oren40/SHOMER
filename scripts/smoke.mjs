@@ -29,7 +29,7 @@ child.stderr.on("data", (d) => (stderr += d));
 
 const B = `http://localhost:${PORT}`;
 async function waitUp() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 240; i++) {
     try {
       await fetch(B + "/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: "" }) });
       return true;

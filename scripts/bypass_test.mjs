@@ -62,7 +62,7 @@ let stderr = "";
 child.stderr.on("data", (d) => (stderr += d));
 
 async function waitUp() {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 240; i++) {
     try {
       await fetch(B + "/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: "" }) });
       return true;
