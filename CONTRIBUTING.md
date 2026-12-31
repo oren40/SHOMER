@@ -14,7 +14,7 @@ Thanks for looking at Shomer - especially if you run agents in production and ha
 ```bash
 npm install
 npm run dev            # control plane with auto-restart
-npm run test:all       # typecheck + 10 suites (each spawns its own server on a temp data dir)
+npm run test:all       # typecheck + 9 suites (each spawns its own server on a temp data dir)
 python demo/refunds_agent.py
 ```
 

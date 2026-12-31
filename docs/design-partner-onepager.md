@@ -25,4 +25,4 @@
 
 A 30-minute call with the owner of one production agent (refunds, triage, code review, invoices). If it's relevant, we start the 14-day pilot the same week.
 
-Contact: __________________
+Contact: github.com/oren40 (maintainer) - reply to this thread/email, or open an issue at github.com/oren40/SHOMER. Repo: https://github.com/oren40/SHOMER

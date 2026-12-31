@@ -4,7 +4,9 @@ Shomer is an enforcement point for AI agents. Every agent action passes a single
 
 Not an agent framework. Not a model. Not a wrapper. Your agents, your models, your infrastructure. Self-hosted, no telemetry; the only outbound connections are to destinations you configure.
 
-**Status:** pre-1.0. Working product with a full test suite (see below). No customers yet - we are looking for **design partners** (a 14-day observe-only pilot on one agent). See `docs/observe-pilot.md`.
+**Status:** pre-1.0. Working product with a full test suite (see below). No customers yet - we are looking for **design partners** (a free 14-day observe-only pilot on one agent).
+
+**Design partners:** [website](https://oren40.github.io/SHOMER/) · [one-pager (PDF)](https://oren40.github.io/SHOMER/assets/shomer-design-partner-onepager.pdf) · [pilot protocol](docs/observe-pilot.md) · [security FAQ](docs/security-faq.md) · [pricing](docs/pricing.md) · [pilot agreement template](docs/pilot-agreement.md). Contact: open an issue or reach the maintainer at [github.com/oren40](https://github.com/oren40).
 
 ## Quickstart
 
@@ -62,7 +64,7 @@ Requirements: Node 18+, Python 3.9+ (the SDK has no third-party dependencies).
 npm run test:all
 ```
 
-Ten suites, each spinning up its own control plane on a temp data dir:
+Nine suites (plus a TypeScript typecheck), each spinning up its own control plane on a temp data dir:
 
 | Suite | What it proves |
 |---|---|
